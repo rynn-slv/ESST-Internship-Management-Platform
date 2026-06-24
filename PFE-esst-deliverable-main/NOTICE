@@ -1,0 +1,24 @@
+ACADEMIC DEMONSTRATION VERSION
+==============================
+
+This repository contains the source code of an academic final-year project
+(Projet de Fin d'Études) and is distributed for evaluation purposes only.
+
+  Project : Internship & Final-Project Management Portal
+  Author  : Hammouche Mohamed & Arab Abderrahim
+  Institution : École Supérieure des Sciences et Technologies d’Alger (ESST)
+  Year    : 2025–2026
+
+LICENSING
+  This Software is proprietary. All rights reserved. See the LICENSE file for
+  the full terms governing use, reproduction, and distribution.
+
+CONFIGURATION & SECRETS
+  No production secrets are stored in source code. All sensitive configuration
+  (database credentials, SMTP credentials, authentication secrets) is supplied
+  exclusively through environment variables at runtime. See ".env.example" for
+  the list of required variables. Do not commit a real ".env" file.
+
+THIRD-PARTY COMPONENTS
+  This project depends on third-party open-source packages (see package.json),
+  each licensed under its own terms by its respective authors.

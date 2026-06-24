@@ -1,0 +1,480 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@100;200;300;400;500;600;700;800;900&display=swap');
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Outfit", "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --color-indigo-50: #eff6ff;
+  --color-indigo-100: #dbeafe;
+  --color-indigo-600: #2563eb;
+  --color-indigo-700: #1d4ed8;
+
+  --color-amber-100: #fef3c7;
+  --color-amber-700: #b45309;
+
+  --color-green-100: #dcfce7;
+  --color-green-700: #15803d;
+
+  --color-red-100: #fee2e2;
+  --color-red-700: #b91c1c;
+
+  --color-blue-100: #dbeafe;
+  --color-blue-700: #1d4ed8;
+
+  --color-purple-100: #f3e8ff;
+  --color-purple-700: #7e22ce;
+
+  --color-gray-50: #f9fafb;
+  --color-gray-100: #f3f4f6;
+  --color-gray-200: #e5e7eb;
+  --color-gray-300: #d1d5db;
+  --color-gray-400: #9ca3af;
+  --color-gray-500: #6b7280;
+  --color-gray-600: #4b5563;
+  --color-gray-900: #111827;
+  --color-slate-950: #020617;
+  --color-slate-900: #0f172a;
+  --color-slate-800: #1e293b;
+
+  --color-brand-deep: #020617;
+  --color-brand-pink: #f14d91;
+  --color-brand-purple: #1e293b;
+  --color-brand-accent: #3b82f6;
+
+  --color-linkedin-blue: #0a66c2;
+  --color-linkedin-light: #e8f3ff;
+  --color-linkedin-neutral: #f3f2ef;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+@layer utilities {
+  .animate-fade-in {
+    animation: fadeIn 0.8s ease-out forwards;
+  }
+  
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+  .animate-float-slow {
+    animation: float 8s ease-in-out infinite;
+  }
+  .animate-float-delayed {
+    animation: float 6s ease-in-out infinite 2s;
+  }
+  .bg-dot-pattern {
+    background-image: radial-gradient(#e5e7eb 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+  
+  .glass {
+    @apply bg-white/70 dark:bg-slate-950/70 backdrop-blur-md border border-white/20 dark:border-white/5;
+  }
+
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-brand-purple to-brand-pink dark:from-indigo-300 dark:to-purple-300;
+  }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Base Styles */
+@layer base {
+  .font-arabic {
+    font-family: var(--font-arabic), "Outfit", sans-serif !important;
+  }
+
+  [dir="rtl"] .font-arabic {
+    @apply leading-relaxed;
+  }
+
+  html, body {
+    @apply bg-slate-50 dark:bg-slate-950 text-gray-900 dark:text-gray-100 font-sans antialiased text-[15px] min-h-screen overflow-x-hidden max-w-full;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold text-gray-900 dark:text-white tracking-tight;
+  }
+
+  h1 { @apply text-[17px]; }
+
+  button, a, [role="button"] {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  /* Admin-style Tables */
+  .admin-table-container {
+    @apply bg-gray-50/50 dark:bg-slate-950/20 border border-gray-200 dark:border-slate-800 rounded-xl overflow-x-auto shadow-sm min-h-[250px] p-2;
+  }
+
+  .admin-table {
+    @apply w-full text-left border-separate;
+    border-spacing: 0 8px;
+  }
+
+  .admin-table-header {
+    @apply h-[40px];
+  }
+
+  .admin-table-header th {
+    @apply px-4 text-[11px] font-bold uppercase tracking-wider text-gray-400 dark:text-gray-500 whitespace-nowrap;
+  }
+
+  .admin-table-row {
+    @apply transition-all duration-200 hover:translate-x-1;
+  }
+
+  .admin-table-row td {
+    @apply bg-white dark:bg-slate-900 px-4 py-5 text-[13px] text-gray-600 dark:text-gray-200 align-middle border-y border-gray-100 dark:border-slate-800/50 first:border-l first:rounded-l-lg last:border-r last:rounded-r-lg shadow-sm;
+  }
+
+  .empty-row td {
+    @apply bg-gray-50 dark:bg-slate-900 py-12 text-gray-400 dark:text-gray-500;
+  }
+
+  /* Admin-style Forms */
+  .admin-form-label {
+    @apply block text-[13px] font-medium text-gray-700 dark:text-gray-200 mb-1.5;
+  }
+
+  [dir="rtl"] .admin-form-label {
+    @apply text-[14px];
+  }
+
+  .admin-input {
+    @apply h-[40px] w-full px-3 py-2 bg-white dark:bg-slate-800 border border-gray-300 dark:border-slate-700 rounded-md text-[13px] text-gray-900 dark:text-white
+           focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500
+           disabled:bg-gray-50 disabled:text-gray-400 dark:disabled:bg-slate-900 transition-all;
+  }
+
+  /* Fix native date picker appearance in dark mode */
+  input[type="date"].admin-input::-webkit-calendar-picker-indicator {
+    filter: invert(0);
+    opacity: 0.6;
+    cursor: pointer;
+  }
+
+  .dark input[type="date"].admin-input::-webkit-calendar-picker-indicator {
+    filter: invert(1);
+    opacity: 0.5;
+    cursor: pointer;
+  }
+
+  input[type="date"].admin-input {
+    color-scheme: light;
+  }
+
+  .dark input[type="date"].admin-input {
+    color-scheme: dark;
+  }
+
+  [dir="rtl"] .admin-input {
+    @apply text-[14px] text-right;
+    font-family: var(--font-arabic), "Outfit", sans-serif;
+  }
+
+  /* Fix for select arrow in RTL */
+  [dir="rtl"] select.admin-input {
+    background-position: left 0.75rem center;
+    padding-left: 2.5rem;
+    padding-right: 0.75rem;
+  }
+
+  .admin-error {
+    @apply mt-1 text-[11px] text-red-600 dark:text-red-400 font-medium;
+  }
+
+  /* Admin-style Sidebar Active State */
+  .sidebar-link-active {
+    @apply bg-indigo-50 dark:bg-indigo-900/20 text-indigo-700 dark:text-indigo-400 border-l-2 border-indigo-600 font-medium;
+  }
+}
+
+/* Admin tables: stack into cards while the sidebar (240px from `md`/768px up)
+   squeezes content too narrow for multi-column tables to fit. Stays stacked
+   until Tailwind's `lg` (1024px) where the layout finally has room. */
+@media (max-width: 1023.98px) {
+  .admin-table-row {
+    @apply h-auto py-2;
+  }
+
+  .admin-table td, .admin-table th {
+    @apply px-2.5;
+  }
+
+  /* Stacked Table (Card View) */
+  .stacked-table {
+    @apply block w-full;
+  }
+
+  .stacked-table thead {
+    @apply hidden;
+  }
+
+  .stacked-table tbody,
+  .stacked-table tr,
+  .stacked-table td {
+    @apply block w-full;
+  }
+
+  .stacked-table tr:not(.empty-row) {
+    @apply mb-1.5 bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-800 rounded-lg pl-3 pr-1.5 py-2.5 shadow-sm;
+  }
+
+  .stacked-table tr:not(.empty-row) td {
+    @apply flex justify-between items-start py-2 border-b border-gray-50 dark:border-slate-800 last:border-0 text-right;
+  }
+
+  .stacked-table tr:not(.empty-row) td::before {
+    content: attr(data-label);
+    @apply font-bold text-[9px] uppercase text-gray-400 dark:text-gray-500 text-left block w-20 pt-1 flex-shrink-0;
+  }
+
+  .stacked-table tr:not(.empty-row) td > * {
+    @apply flex-1 flex justify-end items-end min-w-0;
+  }
+
+  .stacked-table tr.empty-row td {
+    @apply text-center py-12 text-gray-400 dark:text-gray-500 bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-800 rounded-lg shadow-sm block w-full;
+  }
+}
+
+/* Phone-only optimizations (kept at 768px because they're sidebar-independent —
+   forms, mobile-specific buttons, the student internship card layout). */
+@media (max-width: 768px) {
+  /* Responsive Grid for Forms */
+  .grid-cols-2 {
+    @apply grid-cols-1!;
+  }
+  
+  /* Buttons should be full width on mobile in some contexts */
+  .mobile-full-width {
+    @apply w-full!;
+  }
+
+  /* ── Student Internship Page ──────────────────────────────── */
+
+  /* Header: stack badges and title vertically */
+  .internship-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+  /* Header badge row: wrap badges */
+  .internship-header-badges {
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  /* Date range pill: smaller text */
+  .internship-date-range {
+    font-size: 11px;
+  }
+
+  /* 3-col layout → single column on mobile */
+  .internship-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  /* ReportRow: stack content and button vertically */
+  .report-row-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+  .report-row-inner .report-upload-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* Sidebar cards: reduce padding */
+  .internship-sidebar-card {
+    padding: 1rem;
+  }
+
+  /* Document Library CTA: smaller padding */
+  .doc-library-cta {
+    padding: 1rem;
+  }
+
+  /* Key deadlines row: smaller font */
+  .deadline-row {
+    font-size: 11px;
+  }
+
+  /* ── Company Activation Form ──────────────────────────────── */
+
+  /* PFE banner: stack icon and text */
+  .pfe-info-banner {
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 0.75rem;
+  }
+
+  /* Form grid: 2-col date fields → 1 col */
+  .activation-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* ── Admin Deadline Panel ─────────────────────────────────── */
+
+  /* Deadline sidebar: full width on mobile */
+  .admin-deadline-panel {
+    width: 100%;
+    margin-top: 1rem;
+  }
+
+  /* Checklist items: smaller text */
+  .checklist-item {
+    font-size: 12px;
+    padding: 0.5rem 0;
+  }
+
+  /* ── Alert Banners (overdue / urgent) ─────────────────────── */
+  .alert-banner {
+    padding: 0.75rem;
+    gap: 0.5rem;
+    font-size: 12px;
+  }
+
+  .alert-banner svg {
+    width: 1rem;
+    height: 1rem;
+    flex-shrink: 0;
+  }
+}
+
+
+/* RTL Typography Overrides */
+[dir="rtl"] .text-\[11px\], [dir="rtl"] .text-xs {
+  @apply text-[12px]!;
+}
+
+[dir="rtl"] .text-\[12px\], [dir="rtl"] .text-sm {
+  @apply text-[13px]!;
+}
+
+[dir="rtl"] .text-\[13px\], [dir="rtl"] .text-base {
+  @apply text-[14px]!;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+.dark ::-webkit-scrollbar-track {
+  background: #0f172a;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #1e293b;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #334155;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 #f1f5f9;
+}
+
+.dark * {
+  scrollbar-color: #1e293b #0f172a;
+}
+
+/* ─── PRINT STYLES ───────────────────────────────────────────────────────────
+   Hide app chrome (nav, sidebar, buttons, toasts) and print only the
+   .print-container content. Add `no-print` to anything inside the container
+   that should still be hidden (e.g. action toolbars, sticky panels).
+*/
+@media print {
+  /* Hide everything by default… */
+  body * {
+    visibility: hidden;
+  }
+  /* …then re-show the print container and its descendants. */
+  .print-container,
+  .print-container * {
+    visibility: visible;
+  }
+  .print-container {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    max-width: none;
+    background: white !important;
+    color: black !important;
+  }
+
+  /* Always-hidden classes */
+  .no-print,
+  nav,
+  aside,
+  button,
+  [role="dialog"],
+  [data-sonner-toaster],
+  header[class*="sticky"],
+  .sidebar,
+  .toolbar {
+    display: none !important;
+  }
+
+  /* Page setup */
+  @page {
+    margin: 1.5cm;
+    size: A4;
+  }
+
+  /* Avoid awkward page breaks inside cards */
+  .print-container > * {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  /* Force light theme for print */
+  .dark, .dark * {
+    background: white !important;
+    color: black !important;
+    border-color: #e5e7eb !important;
+  }
+}
